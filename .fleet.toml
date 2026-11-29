@@ -15,7 +15,7 @@ extra_roots = ["config", "data", "illustrations", "images"]
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
 [vendored]
 structure_ratchet = { src = "scripts/structure_ratchet.py", sha = "bf11a867c5678c6a4869a6265bf6cecf1d12d1a2", dest = "scripts/structure_ratchet.py" }
-structure_layout = { src = "scripts/structure_layout.py", sha = "bf11a867c5678c6a4869a6265bf6cecf1d12d1a2", dest = "scripts/structure_layout.py" }
+structure_layout = { src = "scripts/structure_layout.py", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "scripts/structure_layout.py" }
 structure_band = { src = "scripts/structure_band.py", sha = "3b708fd3c54ab7b93b08d489406c405762c83c41", dest = "scripts/structure_band.py" }
 box_lock_gate = { src = "scripts/box_lock_gate.ps1", sha = "98cdb1b7727d12a5c233580478e6fae40d98e6f3", dest = "scripts/box_lock_gate.ps1" }
 instruction_ratchet = { src = "scripts/instruction_ratchet.py", sha = "5505185c5f4b10eea5ab268e7b6676c6c54340c4", dest = "scripts/instruction_ratchet.py" }
@@ -27,6 +27,9 @@ dead_code_ratchet = { src = "scripts/dead_code_ratchet.py", sha = "5505185c5f4b1
 conventions_ratchet = { src = "scripts/conventions_ratchet.py", sha = "41ca8abd5a2755a06bd8a620a72967211161d58e", dest = "scripts/conventions_ratchet.py" }
 runtime_write_ratchet = { src = "scripts/runtime_write_ratchet.py", sha = "5505185c5f4b10eea5ab268e7b6676c6c54340c4", dest = "scripts/runtime_write_ratchet.py" }
 runtime_write_resolve = { src = "scripts/runtime_write_resolve.py", sha = "5505185c5f4b10eea5ab268e7b6676c6c54340c4", dest = "scripts/runtime_write_resolve.py" }
+ratchet_baseline = { src = "scripts/ratchet_baseline.py", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "scripts/ratchet_baseline.py" }
+fleet_glossary = { src = "docs/fleet-glossary.md", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "docs/fleet-glossary.md" }
+glossary_ratchet = { src = "scripts/glossary_ratchet.py", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "scripts/glossary_ratchet.py" }
 
 # [structure_ratchet] -- the scaffold's baseline-and-ratchet layout stage.
 # scripts/verify-before-ship.ps1 runs scripts/structure_ratchet.py, which fails when a
@@ -132,3 +135,11 @@ rules    = ["no-window", "no-drive-path"]
 [runtime_write_ratchet]
 enabled  = true
 baseline = ".ratchets/runtime-write.json"
+
+# [glossary_ratchet] -- scripts/glossary_ratchet.py fails when a tracked file gains a word the
+# fleet glossary (docs/fleet-glossary.md) or GLOSSARY.md lists under _Avoid_, beyond
+# .ratchets/glossary.json, and on a malformed or contradicting glossary entry. Existing uses
+# are baselined and may only shrink. Exit 3 (not confirmed) fails the gate.
+[glossary_ratchet]
+enabled  = true
+baseline = ".ratchets/glossary.json"

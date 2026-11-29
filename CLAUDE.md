@@ -50,3 +50,7 @@ Preview a workshop via `http://localhost:8000/workshop.html?w=virtual-communicat
 *Restated deliberately: agents reaching this repo through `AGENTS.md` alone never see the machine config.*
 
 Conventional commit prefixes (`feat:` `fix:` `refactor:` `docs:` `chore:`). Never add `Co-Authored-By: Claude` or any AI-attribution trailer. Don't commit or push unless asked.
+
+## Naming
+
+Before naming anything, read the fleet glossary (`docs/fleet-glossary.md`) and this repo's `GLOSSARY.md`. The glossary ratchet (`scripts/glossary_ratchet.py`) in the gate fails a new use of a word either lists under _Avoid_.

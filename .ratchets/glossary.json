@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "README.md", "counts": {"avoided-word": 1}},
+    {"key": "scripts/verify-before-ship.ps1", "counts": {"avoided-word": 1}}
+  ]
+}
