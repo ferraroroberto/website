@@ -111,4 +111,11 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
+Write-Host "==> glossary ratchet" -ForegroundColor Cyan
+& $py "scripts/glossary_ratchet.py"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[FAIL] glossary ratchet (exit $LASTEXITCODE)" -ForegroundColor Red
+    exit 1
+}
+
 Write-Host "[OK] gate passed" -ForegroundColor Green

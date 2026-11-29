@@ -37,10 +37,10 @@ SURFACE_ENTRY = "server.py"
 #: The folder name of a component channel (`app/webapp/static/_vendored/`): the components, their readme and gallery.
 CHANNEL = "_vendored"
 
-#: Root files every shape allows, as names or globs: instructions, licence, tool config, the ratchet baselines.
+#: Root files every shape allows, as names or globs: instructions, the repo glossary, licence, tool config. Ratchet baselines live in `.ratchets/`.
 COMMON_ROOT_FILES = (
-    "README.md", "CLAUDE.md", "AGENTS.md", "LICENSE", ".fleet.toml", ".gitignore", ".gitattributes", ".ignore",
-    ".env.example", ".*-baseline.json", "requirements*.txt", "pyproject.toml", "pytest.ini", "package*.json",
+    "README.md", "CLAUDE.md", "AGENTS.md", "GLOSSARY.md", "LICENSE", ".fleet.toml", ".gitignore", ".gitattributes", ".ignore",
+    ".env.example", "requirements*.txt", "pyproject.toml", "pytest.ini", "package*.json",
 )
 
 _IMAGES = frozenset({".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".ico"})
@@ -59,10 +59,12 @@ TYPES: dict[str, frozenset[str] | None] = {
     "css": frozenset({".css"}),
     "js": frozenset({".js", ".mjs"}),
     "tooling": _CODE | _SHELL | _CONFIG | {".md", ".html", ".txt"},
+    "patch": frozenset({".patch"}),
     "any": None,
 }
-#: A file with this name is allowed in every typed folder: a package's own readme.
-ANY_FOLDER_NAMES = ("README.md",)
+#: A file with this name is allowed in every typed folder: a package's own readme, and the UX surface map, a
+#: structured document that lives in `docs/` beside the page generated from it (docs/ux-surface-map.md).
+ANY_FOLDER_NAMES = ("README.md", "ux-surfaces.yaml")
 #: Folder types every shape has; a shape's own entries add folders or override one. The longest folder wins.
 #: `tests/e2e/shots` is the vendored `shot_baseline` default, where the screenshot baselines live.
 COMMON_FOLDER_TYPES = (
@@ -114,27 +116,27 @@ SHAPES = {
         ("app/*.py", "app/cli/", "app/tray/", "app/webapp/*.py", "app/webapp/routers/", "app/webapp/static/", "src/"),
         ("app/webapp",),
         ("tray.bat", "webapp.bat", "launcher.py", "setup.bat", "webapp_tunnel_named.bat", "start.bat", "launch_app.bat",
-         "config.example.json"),
+         "*.example.*", "*.sample.*"),
         (("app", "code"), ("app/webapp", "web")),
     ),
     "streamlit": Shape(
         ("app", "src", "tests"), ("scripts", "data", "brand", "config"), DEFAULT_LAYERS,
         ("app/*.py", "app/views/", "app/styles/", "app/.streamlit/"), (),
-        ("launch_app.bat", "launch_app.sh", "launch_server.bat", "launch_server.sh", "config.json.example",
+        ("launch_app.bat", "launch_app.sh", "launch_server.bat", "launch_server.sh", "*.example.*", "*.json.example",
          "tray.bat.template"),
         (("app", "code"), ("app/styles", "css")),
     ),
     "pipeline-cli": Shape(
-        ("tests",), ("src", "common", "scripts", "config", "data"),
+        ("tests",), ("src", "common", "tools", "scripts", "config", "data"),
         root_files=("main.py", "launch_*.bat"), folder_types=(("common", "code"),),
     ),
     "skills-governance": Shape(
         ("skills", "tests"), ("hooks", "scripts", "architecture"), homes=("skills/*/",),
         root_files=("install.ps1",), folder_types=(("skills", "tooling"), ("hooks", "tooling")),
     ),
-    "node": Shape(("src",), ("test", "scripts"), folder_types=(("test", "code"),)),
+    "node": Shape(("src",), ("test", "scripts", "patches"), folder_types=(("test", "code"), ("patches", "patch"))),
     "static-site": Shape(
-        (), ("css", "js", "assets", "games", "content", "site", "scripts"),
+        (), ("css", "js", "assets", "games", "content", "site", "scripts", "tests"),
         root_files=("*.html",), folder_types=(("css", "css"), ("js", "js")),
     ),
     "agent-workspace": Shape((), ("scripts",)),
