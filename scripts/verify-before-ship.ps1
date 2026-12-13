@@ -118,4 +118,12 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
+# Semgrep (an isolated tool on PATH) over the tracked tree; exit 3 is a scanner that did not run, never a pass.
+Write-Host "==> security ratchet" -ForegroundColor Cyan
+& $py "scripts/security_ratchet.py"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[FAIL] security ratchet (exit $LASTEXITCODE)" -ForegroundColor Red
+    exit 1
+}
+
 Write-Host "[OK] gate passed" -ForegroundColor Green
