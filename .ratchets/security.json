@@ -1,7 +1,4 @@
 {
   "version": 1,
-  "entries": [
-    {"key": "semgrep:html.security.audit.missing-integrity.missing-integrity:index.html:12cd5997c667", "file": "index.html"},
-    {"key": "semgrep:html.security.audit.missing-integrity.missing-integrity:workshop.html:12cd5997c667", "file": "workshop.html"}
-  ]
+  "entries": []
 }
