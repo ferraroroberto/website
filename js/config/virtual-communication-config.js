@@ -1,5 +1,5 @@
 // Virtual Communication Workshop Configuration
-// Only the values that differ from config/workshop-base.js are listed here.
+// Only the values that differ from js/config/workshop-base.js are listed here.
 
 (function () {
 const WORKSHOP_CONFIG = createWorkshopConfig({
@@ -41,7 +41,7 @@ const WORKSHOP_CONFIG = createWorkshopConfig({
         ogDescription: 'Learn to communicate effectively in virtual settings with practical tools you can use right away.',
         ogType: 'website',
         ogUrl: 'https://www.robertoferraro.net/virtual-communication',
-        ogImage: 'https://www.robertoferraro.net/images/group.png',
+        ogImage: 'https://www.robertoferraro.net/assets/images/group.png',
         twitterCard: 'summary_large_image'
     }
 });

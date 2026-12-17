@@ -15,19 +15,19 @@ A multi-workshop landing site for Roberto Ferraro's professional development wor
 
 ## Project Structure
 
-The annotated layout (pages, `css/`, `js/`, `config/`, `data/`, images, `scripts/`) lives in one place: [docs/layout.md](docs/layout.md).
+The annotated layout (pages, `css/`, `js/` (with `js/config/` and `js/data/`), `assets/`, `scripts/`) lives in one place: [docs/layout.md](docs/layout.md).
 
 `scripts/verify-before-ship.ps1` runs the structure ratchet, then the instruction ratchet (the prompt audit's deterministic rules over `CLAUDE.md` and `AGENTS.md`), then the doc refs ratchet (paths and links the docs name that no longer exist), then the static ratchet (duplicated code; needs Node for `npx`), then the docs ratchet (README size and history markers in the docs), then the comment ratchet (issue references in code comments), then the dead code ratchet (Python definitions nothing references), then the conventions ratchet (Python spawns that show a console window, and hardcoded drive paths).
 
 ## Architecture
 
-> For the full multi-workshop layout, file naming conventions, and step-by-step guide for adding a new workshop, see **[WORKSHOP_STRUCTURE.md](WORKSHOP_STRUCTURE.md)**.
+> For the full multi-workshop layout, file naming conventions, and step-by-step guide for adding a new workshop, see **[docs/WORKSHOP_STRUCTURE.md](docs/WORKSHOP_STRUCTURE.md)**.
 
 ### Data-Driven Design
 - **`workshop.html`**: Single template page — content injected by JS at load time for whichever `?w=<slug>` is requested
-- **Per-workshop configs** (`config/<slug>-config.js`): Override title, dates, pricing, video URL, SEO meta — call `createWorkshopConfig()` from the shared base
-- **Shared base** (`config/workshop-base.js`): `buildLumaUrl()` helper + `createWorkshopConfig()` factory used by every per-workshop config
-- **Data files** (`data/<slug>-testimonials.js`, `data/<slug>-benefits.js`): Content separated by type for easy maintenance
+- **Per-workshop configs** (`js/config/<slug>-config.js`): Override title, dates, pricing, video URL, SEO meta — call `createWorkshopConfig()` from the shared base
+- **Shared base** (`js/config/workshop-base.js`): `buildLumaUrl()` helper + `createWorkshopConfig()` factory used by every per-workshop config
+- **Data files** (`js/data/<slug>-testimonials.js`, `js/data/<slug>-benefits.js`): Content separated by type for easy maintenance
 - **Redirect shims** (`virtual-communication.html`, etc.): Thin redirect shims that carry per-page SEO meta (canonical + Open Graph + Twitter tags, `http-equiv="refresh"` fallback, and a "Continue" link) and immediately `location.replace` to the template URL — keep old URLs working
 
 ### JavaScript Roles
@@ -58,32 +58,32 @@ The annotated layout (pages, `css/`, `js/`, `config/`, `data/`, images, `scripts
 
 ## File Descriptions
 
-See [WORKSHOP_STRUCTURE.md](WORKSHOP_STRUCTURE.md) for the complete annotated file list and how each piece fits together. Key pointers:
+See [docs/WORKSHOP_STRUCTURE.md](docs/WORKSHOP_STRUCTURE.md) for the complete annotated file list and how each piece fits together. Key pointers:
 
-- **`config/workshop-base.js`** — shared factory; every per-workshop config calls `createWorkshopConfig()` from here
-- **`config/<slug>-config.js`** — per-workshop overrides (event URL, title, dates, pricing, video, SEO meta)
-- **`data/_export.js`** — `exposeData(name, value)` helper that sets `window[name]` (browser-only; no CommonJS/`module.exports` path — nothing requires these files directly)
-- **`data/illustrations.js`** — shared across all workshops; per-workshop data files follow `<slug>-testimonials.js` / `<slug>-benefits.js` naming
+- **`js/config/workshop-base.js`** — shared factory; every per-workshop config calls `createWorkshopConfig()` from here
+- **`js/config/<slug>-config.js`** — per-workshop overrides (event URL, title, dates, pricing, video, SEO meta)
+- **`js/data/_export.js`** — `exposeData(name, value)` helper that sets `window[name]` (browser-only; no CommonJS/`module.exports` path — nothing requires these files directly)
+- **`js/data/illustrations.js`** — shared across all workshops; per-workshop data files follow `<slug>-testimonials.js` / `<slug>-benefits.js` naming
 
 ## Maintenance Guide
 
 ### Updating Workshop Details
-1. Edit `config/<slug>-config.js` for the workshop you want to change (e.g. `config/virtual-communication-config.js` for Virtual Communication)
+1. Edit `js/config/<slug>-config.js` for the workshop you want to change (e.g. `js/config/virtual-communication-config.js` for Virtual Communication)
 2. Update event URL, dates, pricing, video URL as needed
-3. To open or close registration, set `status` in that file: `'coming-soon'` (with an optional `comingSoonMessage`) disables the booking buttons and replaces pricing with the notice; leave `status` out (or `'active'`) for a bookable workshop. The index card reads the same field (see [WORKSHOP_STRUCTURE.md](WORKSHOP_STRUCTURE.md#workshop-status))
+3. To open or close registration, set `status` in that file: `'coming-soon'` (with an optional `comingSoonMessage`) disables the booking buttons and replaces pricing with the notice; leave `status` out (or `'active'`) for a bookable workshop. The index card reads the same field (see [docs/WORKSHOP_STRUCTURE.md](docs/WORKSHOP_STRUCTURE.md#workshop-status))
 4. **No HTML changes required** — `workshop.html` is a template
 
 ### Adding/Editing Testimonials or Benefits
-1. Edit `data/<slug>-testimonials.js` or `data/<slug>-benefits.js` for the target workshop
+1. Edit `js/data/<slug>-testimonials.js` or `js/data/<slug>-benefits.js` for the target workshop
 2. **Content updates automatically!**
 
 ### Changing Images
-1. Update URLs in `data/illustrations.js` (shared) or the per-workshop data file
-2. Replace local files in `illustrations/` or `images/`
+1. Update URLs in `js/data/illustrations.js` (shared) or the per-workshop data file
+2. Replace local files in `assets/illustrations/` or `assets/images/`
 3. Update alt text for accessibility
 
 ### Adding a New Workshop
-See the step-by-step guide in [WORKSHOP_STRUCTURE.md](WORKSHOP_STRUCTURE.md#how-to-add-a-new-workshop).
+See the step-by-step guide in [docs/WORKSHOP_STRUCTURE.md](docs/WORKSHOP_STRUCTURE.md#how-to-add-a-new-workshop).
 
 ### Styling Changes
 1. Edit `css/styles.css`
@@ -208,7 +208,7 @@ No action needed — every page already loads [`js/iframe-resize.js`](js/iframe-
 
 ## Contributing
 
-- Follow the existing patterns and naming conventions (see [WORKSHOP_STRUCTURE.md](WORKSHOP_STRUCTURE.md) and `CLAUDE.md`).
+- Follow the existing patterns and naming conventions (see [docs/WORKSHOP_STRUCTURE.md](docs/WORKSHOP_STRUCTURE.md) and `CLAUDE.md`).
 - JavaScript uses 4-space indentation, vanilla JS only (no jQuery, no framework).
-- Keep the site data-driven: change a workshop by editing its `config/<slug>-config.js` and `data/<slug>-*.js`, not `workshop.html`.
+- Keep the site data-driven: change a workshop by editing its `js/config/<slug>-config.js` and `js/data/<slug>-*.js`, not `workshop.html`.
 - Test that content still populates and the page degrades gracefully with JS disabled before committing.

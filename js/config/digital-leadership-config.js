@@ -1,5 +1,5 @@
 // Digital Leadership Workshop Configuration
-// Only the values that differ from config/workshop-base.js are listed here.
+// Only the values that differ from js/config/workshop-base.js are listed here.
 
 (function () {
 const WORKSHOP_CONFIG = createWorkshopConfig({
@@ -61,7 +61,7 @@ const WORKSHOP_CONFIG = createWorkshopConfig({
         ogDescription: 'Develop the essential leadership skills needed to inspire, motivate, and guide teams effectively in virtual and hybrid work environments.',
         ogType: 'website',
         ogUrl: 'https://www.robertoferraro.net/digital-leadership',
-        ogImage: 'https://www.robertoferraro.net/images/group.png',
+        ogImage: 'https://www.robertoferraro.net/assets/images/group.png',
         twitterCard: 'summary_large_image'
     }
 });

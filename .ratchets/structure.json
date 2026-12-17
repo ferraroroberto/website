@@ -1,13 +1,11 @@
 {
   "version": 1,
   "band": {"files": 0, "functions": 0},
-  "root_extras": ["config", "data", "illustrations", "images"],
+  "root_extras": [],
   "shape_contract": {
-    "root_files": ["WORKSHOP_STRUCTURE.md"],
+    "root_files": [],
     "redundant": [],
-    "folder_types": {
-      "config": 5
-    }
+    "folder_types": {}
   },
   "entries": []
 }
