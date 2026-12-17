@@ -6,10 +6,6 @@ layer       = "working-web"
 icon        = "🌐"
 description = "Multi-workshop landing site."
 shape       = "static-site"
-# Root folders beyond the static-site preset (css, js, assets, games, scripts): the
-# per-workshop config, the per-workshop content data and the two image folders the
-# pages load by relative path. docs/layout.md describes each.
-extra_roots = ["config", "data", "illustrations", "images"]
 
 # [vendored] -- components copied byte-for-byte from project-scaffolding, with the
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
@@ -67,6 +63,8 @@ baseline = ".ratchets/instruction.json"
 [doc_refs_ratchet]
 enabled  = true
 baseline = ".ratchets/doc-refs.json"
+# The add-a-workshop guide names the files a new workshop creates; they exist only once someone adds one.
+allow_refs = ["js/config/new-workshop-config.js", "js/config/workshop-name-config.js", "js/data/workshop-name-*.js"]
 
 # [static_ratchet] -- the scaffold's baseline-and-ratchet stage for duplicated code. The site
 # ships no Python, so ruff finds nothing to report; jscpd (pinned, run through npx) checks

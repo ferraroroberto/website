@@ -1,5 +1,5 @@
 // Personal Branding Workshop Configuration
-// Only the values that differ from config/workshop-base.js are listed here.
+// Only the values that differ from js/config/workshop-base.js are listed here.
 
 (function () {
 const WORKSHOP_CONFIG = createWorkshopConfig({
@@ -61,7 +61,7 @@ const WORKSHOP_CONFIG = createWorkshopConfig({
         ogDescription: 'Discover how to build a powerful personal brand that authentically represents you and helps you achieve your professional goals.',
         ogType: 'website',
         ogUrl: 'https://www.robertoferraro.net/personal-branding',
-        ogImage: 'https://www.robertoferraro.net/images/group.png',
+        ogImage: 'https://www.robertoferraro.net/assets/images/group.png',
         twitterCard: 'summary_large_image'
     }
 });

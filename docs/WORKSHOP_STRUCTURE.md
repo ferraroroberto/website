@@ -1,18 +1,18 @@
 # Workshop Website Structure
 
-This website supports multiple workshops driven by a single template page (`workshop.html`) and per-workshop config/data files.
+This website supports multiple workshops driven by a single template page (`workshop.html`) and per-workshop config and data files.
 
 ## Structure Overview
 
-The annotated file layout is kept in one place: [docs/layout.md](docs/layout.md). This file covers the workshop-specific parts: the per-workshop config and data shapes, the steps to add a workshop, and the status switches.
+The annotated file layout is kept in one place: [layout.md](layout.md). This file covers the workshop-specific parts: the per-workshop config and data shapes, the steps to add a workshop, and the status switches.
 
 ## How to Add a New Workshop
 
 ### 1. Create the config file
-Create `config/new-workshop-config.js` using `createWorkshopConfig()` from the base. Only list the values that differ from `config/workshop-base.js`. The UTM campaign goes inside `utmParams.campaign` (source/medium come from the base); a flat `utmCampaign` is silently dropped by `buildLumaUrl()`.
+Create `js/config/new-workshop-config.js` using `createWorkshopConfig()` from the base. Only list the values that differ from `js/config/workshop-base.js`. The UTM campaign goes inside `utmParams.campaign` (source/medium come from the base); a flat `utmCampaign` is silently dropped by `buildLumaUrl()`.
 
 ```javascript
-// config/new-workshop-config.js
+// js/config/new-workshop-config.js
 // Wrap in an IIFE so the local `const WORKSHOP_CONFIG` is scoped here and does
 // not collide with the same declaration in the other per-workshop config files
 // that index.html loads back-to-back in the same page scope.
@@ -43,10 +43,10 @@ if (typeof window !== 'undefined') {
 ```
 
 ### 2. Create data files
-Create the benefits and testimonials files using `exposeData()` from `data/_export.js`. The name passed to `exposeData()` is the global `main.js` reads — use `BENEFITS_DATA` and `TESTIMONIALS_DATA`:
+Create the benefits and testimonials files using `exposeData()` from `js/data/_export.js`. The name passed to `exposeData()` is the global `main.js` reads — use `BENEFITS_DATA` and `TESTIMONIALS_DATA`:
 
 ```javascript
-// data/new-workshop-benefits.js
+// js/data/new-workshop-benefits.js
 const BENEFITS_DATA = [ /* { title, description }, ... */ ];
 
 exposeData('BENEFITS_DATA', BENEFITS_DATA);
@@ -57,9 +57,9 @@ Add the slug and its three script paths to the `WORKSHOPS` map inside `workshop.
 
 ```javascript
 'new-workshop': {
-  config: 'config/new-workshop-config.js',
-  testimonials: 'data/new-workshop-testimonials.js',
-  benefits: 'data/new-workshop-benefits.js'
+  config: 'js/config/new-workshop-config.js',
+  testimonials: 'js/data/new-workshop-testimonials.js',
+  benefits: 'js/data/new-workshop-benefits.js'
 }
 ```
 
@@ -79,11 +79,11 @@ Create `new-workshop.html` for backward-compatible URLs. Include the full SEO `<
     <meta property="og:url" content="https://www.robertoferraro.net/new-workshop">
     <meta property="og:title" content="Your Workshop Title - Roberto Ferraro">
     <meta property="og:description" content="Your workshop description for social sharing.">
-    <meta property="og:image" content="https://www.robertoferraro.net/images/new-workshop-preview.jpg">
+    <meta property="og:image" content="https://www.robertoferraro.net/assets/images/new-workshop-preview.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Your Workshop Title - Roberto Ferraro">
     <meta name="twitter:description" content="Your workshop description for social sharing.">
-    <meta name="twitter:image" content="https://www.robertoferraro.net/images/new-workshop-preview.jpg">
+    <meta name="twitter:image" content="https://www.robertoferraro.net/assets/images/new-workshop-preview.jpg">
     <link rel="canonical" href="workshop.html?w=new-workshop">
     <!--
       Redirect shim: keeps the short URL working and redirects to the template.
@@ -105,13 +105,13 @@ Two edits are required: **index.html** and **workshops-index-config.js**.
 **5a. Add the config script to index.html** before `workshops-index-config.js` (so the named global is available when that file runs):
 
 ```html
-<script src="config/new-workshop-config.js"></script>
-<script src="config/workshops-index-config.js"></script>  <!-- already there -->
+<script src="js/config/new-workshop-config.js"></script>
+<script src="js/config/workshops-index-config.js"></script>  <!-- already there -->
 ```
 
 > **Important — IIFE required.** `index.html` loads all per-workshop config files back-to-back as classic `<script>` tags in the same page scope. Each file declares a local `const WORKSHOP_CONFIG`; without an IIFE wrapper the 2nd and 3rd `const` throw `SyntaxError: Identifier 'WORKSHOP_CONFIG' has already been declared`, leaving their `window.WORKSHOP_CONFIG_*` globals undefined. The template in Step 1 already uses an IIFE — keep it when copying to your new config file.
 
-**5b. Add the workshop entry to `config/workshops-index-config.js`**. The `title`, `subtitle`, `date`, `duration`, `format`, and `status` fields are derived automatically from the named global you set in Step 1 via the `_field()` helper — do not duplicate them here. Only index-specific fields (`description`, `features`, `price`, `ctaText`, `ctaUrl`, `colorScheme`) belong in this entry. (The `_field()` derivation relies on `window.WORKSHOP_CONFIG_NEW_WORKSHOP` being defined — which only works if the config file uses the IIFE wrapper described in Step 5a above.)
+**5b. Add the workshop entry to `js/config/workshops-index-config.js`**. The `title`, `subtitle`, `date`, `duration`, `format`, and `status` fields are derived automatically from the named global you set in Step 1 via the `_field()` helper — do not duplicate them here. Only index-specific fields (`description`, `features`, `price`, `ctaText`, `ctaUrl`, `colorScheme`) belong in this entry. (The `_field()` derivation relies on `window.WORKSHOP_CONFIG_NEW_WORKSHOP` being defined — which only works if the config file uses the IIFE wrapper described in Step 5a above.)
 
 ```javascript
 {
@@ -154,9 +154,9 @@ The per-workshop config carries a status with one of two values:
 - `'active'` - Workshop is available and can be booked
 - `'coming-soon'` - Workshop is planned but not yet available
 
-**Workshop page** - `status` and `comingSoonMessage` in `config/<slug>-config.js`. `js/main.js` `isBookingOpen()` reads `status`: when it is `'coming-soon'` (or no event URL is set) the booking buttons are disabled and the pricing is replaced by `comingSoonMessage`. To open registration, remove `status` (or set `'active'`) here and set the real event URL.
+**Workshop page** - `status` and `comingSoonMessage` in `js/config/<slug>-config.js`. `js/main.js` `isBookingOpen()` reads `status`: when it is `'coming-soon'` (or no event URL is set) the booking buttons are disabled and the pricing is replaced by `comingSoonMessage`. To open registration, remove `status` (or set `'active'`) here and set the real event URL.
 
-**Index card** - the entry in `config/workshops-index-config.js` reads the same `status` (default `'active'`) from the per-workshop config, so one edit opens registration on the workshop page and the index card together.
+**Index card** - the entry in `js/config/workshops-index-config.js` reads the same `status` (default `'active'`) from the per-workshop config, so one edit opens registration on the workshop page and the index card together.
 
 ## Color Schemes
 
@@ -168,9 +168,9 @@ Each workshop has a unique color scheme:
 ## File Naming Convention
 
 - Workshop pages: `workshop-name.html`
-- Configuration files: `config/workshop-name-config.js`
-- Benefits data: `data/workshop-name-benefits.js`
-- Testimonials data: `data/workshop-name-testimonials.js`
+- Configuration files: `js/config/workshop-name-config.js`
+- Benefits data: `js/data/workshop-name-benefits.js`
+- Testimonials data: `js/data/workshop-name-testimonials.js`
 
 ## Maintenance
 
@@ -188,8 +188,8 @@ To update workshop content:
 
 2. **Personal Branding** - Coming soon
    - Focus: Building authentic personal brands in the digital age
-   - Status: Coming soon (`status: 'coming-soon'` in `config/<slug>-config.js`)
+   - Status: Coming soon (`status: 'coming-soon'` in `js/config/<slug>-config.js`)
 
 3. **Digital Leadership** - Coming soon
    - Focus: Leading teams effectively in virtual environments
-   - Status: Coming soon (`status: 'coming-soon'` in `config/<slug>-config.js`)
+   - Status: Coming soon (`status: 'coming-soon'` in `js/config/<slug>-config.js`)

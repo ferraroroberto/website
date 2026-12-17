@@ -18,26 +18,26 @@
       load order matches the old standalone pages; main.js then injects the
       title, meta, copy, pricing, etc. from the loaded WORKSHOP_CONFIG.
     -->
-    <script src="config/workshop-base.js"></script>
-    <script src="data/_export.js"></script>
+    <script src="js/config/workshop-base.js"></script>
+    <script src="js/data/_export.js"></script>
     <script>
       (function () {
         // slug -> the three workshop-specific scripts (config, testimonials, benefits)
         var WORKSHOPS = {
           'virtual-communication': {
-            config: 'config/virtual-communication-config.js',
-            testimonials: 'data/virtual-communication-testimonials.js',
-            benefits: 'data/virtual-communication-benefits.js'
+            config: 'js/config/virtual-communication-config.js',
+            testimonials: 'js/data/virtual-communication-testimonials.js',
+            benefits: 'js/data/virtual-communication-benefits.js'
           },
           'personal-branding': {
-            config: 'config/personal-branding-config.js',
-            testimonials: 'data/personal-branding-testimonials.js',
-            benefits: 'data/personal-branding-benefits.js'
+            config: 'js/config/personal-branding-config.js',
+            testimonials: 'js/data/personal-branding-testimonials.js',
+            benefits: 'js/data/personal-branding-benefits.js'
           },
           'digital-leadership': {
-            config: 'config/digital-leadership-config.js',
-            testimonials: 'data/digital-leadership-testimonials.js',
-            benefits: 'data/digital-leadership-benefits.js'
+            config: 'js/config/digital-leadership-config.js',
+            testimonials: 'js/data/digital-leadership-testimonials.js',
+            benefits: 'js/data/digital-leadership-benefits.js'
           }
         };
 
@@ -147,7 +147,7 @@
 
     <!-- Shared illustrations + the page logic (config/testimonials/benefits
          were written into <head> above, before these run). -->
-    <script src="data/illustrations.js"></script>
+    <script src="js/data/illustrations.js"></script>
     <script src="js/main.js"></script>
     <script src="js/link-instruction.js"></script>
     <script src="js/link-opener.js"></script>

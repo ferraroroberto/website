@@ -4,7 +4,7 @@
 // Title, subtitle, date, duration, format and status are derived from the per-workshop config globals
 // (loaded before this file in index.html via workshop-base.js and the three
 // per-workshop configs). This makes those fields a single source of truth:
-// editing config/virtual-communication-config.js (or its siblings) automatically updates
+// editing js/config/virtual-communication-config.js (or its siblings) automatically updates
 // what the index card shows, with no second copy to drift.
 //
 // Fields that are index-specific summaries with no direct equivalent in the
@@ -27,7 +27,7 @@ const WORKSHOPS_INDEX_CONFIG = {
         {
             id: 'virtual-communication',
             slug: 'virtual-communication',
-            // Derived from config/virtual-communication-config.js — single source of truth.
+            // Derived from js/config/virtual-communication-config.js — single source of truth.
             title: _field(window.WORKSHOP_CONFIG_VIRTUAL_COMMUNICATION, 'title',
                 'Master Virtual Meetings: From Boring to Brilliant & Fun'),
             subtitle: _field(window.WORKSHOP_CONFIG_VIRTUAL_COMMUNICATION, 'subtitle',
@@ -53,7 +53,7 @@ const WORKSHOPS_INDEX_CONFIG = {
         {
             id: 'personal-branding',
             slug: 'personal-branding',
-            // Derived from config/personal-branding-config.js — single source of truth.
+            // Derived from js/config/personal-branding-config.js — single source of truth.
             title: _field(window.WORKSHOP_CONFIG_PERSONAL_BRANDING, 'title',
                 'Build Your Personal Brand: Stand Out in the Digital Age'),
             subtitle: _field(window.WORKSHOP_CONFIG_PERSONAL_BRANDING, 'subtitle',
@@ -78,7 +78,7 @@ const WORKSHOPS_INDEX_CONFIG = {
         {
             id: 'digital-leadership',
             slug: 'digital-leadership',
-            // Derived from config/digital-leadership-config.js — single source of truth.
+            // Derived from js/config/digital-leadership-config.js — single source of truth.
             title: _field(window.WORKSHOP_CONFIG_DIGITAL_LEADERSHIP, 'title',
                 'Digital Leadership: Lead with Impact in the Virtual World'),
             subtitle: _field(window.WORKSHOP_CONFIG_DIGITAL_LEADERSHIP, 'subtitle',

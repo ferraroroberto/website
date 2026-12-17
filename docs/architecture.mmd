@@ -16,14 +16,14 @@ flowchart TB
   TEMPLATE["workshop.html\nsingle template, selects per-slug scripts\nfrom the ?w=&lt;slug&gt; query param"]
   SHIMS -->|window.location.replace| TEMPLATE
 
-  subgraph config["config/"]
+  subgraph config["js/config/"]
     BASE["workshop-base.js\ncreateWorkshopConfig() deep-merge + buildLumaUrl()"]
     WCONFIG["&lt;slug&gt;-config.js\nper-workshop overrides: dates, pricing,\nvideo, SEO meta, Luma eventUrl"]
     IDXCONFIG["workshops-index-config.js\nindex-page card data"]
   end
   WCONFIG -->|calls| BASE
 
-  subgraph data["data/"]
+  subgraph data["js/data/"]
     EXPORT["_export.js\nexposeData(name, value) sets window[name]"]
     CONTENT["&lt;slug&gt;-testimonials.js · &lt;slug&gt;-benefits.js"]
     ILLUS["illustrations.js\nshared across all workshops"]
