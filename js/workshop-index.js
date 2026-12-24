@@ -11,6 +11,12 @@ function initializeWorkshopIndex() {
     populateWorkshopsGrid();
 }
 
+// The address of a workshop's button: a page of this site or a web address, never a script.
+function ctaHref(workshop) {
+    const url = String(workshop.ctaUrl || '');
+    return /^(?!https?:)[a-z][a-z0-9+.-]*:/i.test(url) ? '#' : url;
+}
+
 function populateWorkshopsGrid() {
     if (window.WORKSHOPS_INDEX_CONFIG) {
         const workshopsContainer = document.getElementById('workshops-grid');
@@ -51,7 +57,7 @@ function populateWorkshopsGrid() {
                     
                     <div class="workshop-cta">
                         ${workshop.status === 'active' 
-                            ? `<a href="${workshop.ctaUrl}" class="cta-button ${workshop.colorScheme}" target="_blank" rel="noopener noreferrer">${workshop.ctaText}</a>`
+                            ? `<a href="${ctaHref(workshop)}" class="cta-button ${workshop.colorScheme}" target="_blank" rel="noopener noreferrer">${workshop.ctaText}</a>`
                             : `<span class="cta-button ${workshop.colorScheme}" style="opacity: 0.6; cursor: not-allowed;">Coming Soon</span>`
                         }
                     </div>
