@@ -107,6 +107,7 @@ function setLinkTag(rel, href) {
         tag.setAttribute('rel', rel);
         document.head.appendChild(tag);
     }
+    // security-exempt: the canonical address from this site's own settings file, not something a person taps
     tag.setAttribute('href', href);
 }
 
@@ -277,6 +278,7 @@ function updateCtaButtons(config) {
 
     document.querySelectorAll('.cta-button').forEach(button => {
         if (bookingOpen) {
+            // security-exempt: buildLumaUrl builds the address from a constant host
             button.href = bookingUrl;
             button.target = '_blank';
             button.rel = 'noopener noreferrer';

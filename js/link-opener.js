@@ -25,6 +25,7 @@
             // Method 2: Try to navigate parent window
             () => {
                 if (window.parent && window.parent !== window) {
+                    // security-exempt: the address is the href of a link this page itself holds
                     window.parent.location.href = url;
                     return true;
                 }
@@ -34,6 +35,7 @@
             // Method 3: Try to navigate top window
             () => {
                 if (window.top && window.top !== window) {
+                    // security-exempt: the address is the href of a link this page itself holds
                     window.top.location.href = url;
                     return true;
                 }

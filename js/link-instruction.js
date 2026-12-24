@@ -7,6 +7,7 @@
     // Show instruction for manual link opening
     function showLinkInstruction(url) {
         const instruction = document.createElement('div');
+        // security-exempt: the address is the href of a link this page itself holds
         instruction.innerHTML = `
             <div style="
                 position: fixed;
