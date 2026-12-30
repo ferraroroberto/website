@@ -157,3 +157,7 @@ baseline = ".ratchets/glossary.json"
 enabled  = true
 baseline = ".ratchets/security.json"
 tools    = ["semgrep", "gitleaks"]
+
+# Nightly CI on the Mac (project-scaffolding docs/testing/mac-runner.md).
+[ci.nightly]
+skip_reason = "Static site with no pytest suite; its gate is scripts/verify-before-ship.ps1"
